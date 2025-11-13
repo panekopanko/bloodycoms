@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodyComs - BloodyAD Command Reference</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --red-dark: #8b0000;
+            --red-medium: #dc143c;
+            --red-light: #ff6b6b;
+            --red-lighter: #ffb3b3;
+            --purple-dark: #4a0e4e;
+            --purple-medium: #7b2d7b;
+            --purple-light: #9d5c9d;
+            --purple-lighter: #d4a5d4;
+            --bg-dark: #1a0a0f;
+            --bg-medium: #2d1520;
+            --bg-light: #3d2030;
+            --text-light: #ffffff;
+            --text-muted: #d8bfcc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--red-dark) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, var(--red-medium), var(--purple-medium));
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(220, 20, 60, 0.3);
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(45deg, var(--red-lighter), var(--purple-lighter));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: var(--red-lighter);
+            font-weight: 300;
+        }
+
+        .variables-section {
+            margin-bottom: 20px;
+            background: var(--bg-medium);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .variables-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .variables-header h2 {
+            color: var(--red-light);
+            font-size: 1.3em;
+        }
+
+        .toggle-icon {
+            font-size: 1.5em;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.collapsed {
+            transform: rotate(-90deg);
+        }
+
+        .variables-content {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            max-height: 500px;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .variables-content.collapsed {
+            max-height: 0;
+            margin-top: 0;
+        }
+
+        .var-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .var-input-group label {
+            color: var(--purple-light);
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .var-input-group input {
+            padding: 10px;
+            border: 2px solid var(--purple-medium);
+            border-radius: 8px;
+            background: var(--bg-light);
+            color: var(--text-light);
+            font-size: 0.9em;
+            transition: all 0.2s ease;
+        }
+
+        .var-input-group input:focus {
+            outline: none;
+            border-color: var(--red-medium);
+            box-shadow: 0 0 10px rgba(220, 20, 60, 0.3);
+        }
+
+        .var-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .var-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.2s ease;
+        }
+
+        .var-btn-save {
+            background: linear-gradient(135deg, var(--red-medium), var(--purple-medium));
+            color: white;
+        }
+
+        .var-btn-clear {
+            background: var(--bg-light);
+            color: var(--text-light);
+            border: 2px solid var(--purple-light);
+        }
+
+        .var-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(220, 20, 60, 0.4);
+        }
+
+        .search-container {
+            margin-bottom: 30px;
+            background: var(--bg-medium);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        #search {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 2px solid var(--purple-medium);
+            border-radius: 10px;
+            background: var(--bg-light);
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        #search:focus {
+            outline: none;
+            border-color: var(--red-medium);
+            box-shadow: 0 0 15px rgba(220, 20, 60, 0.5);
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group h3 {
+            font-size: 0.9em;
+            color: var(--red-light);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            padding: 6px 12px;
+            background: var(--bg-light);
+            border: 2px solid var(--purple-light);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .tag:hover {
+            background: var(--purple-medium);
+            border-color: var(--red-medium);
+            transform: translateY(-2px);
+        }
+
+        .tag.active {
+            background: linear-gradient(135deg, var(--red-medium), var(--purple-medium));
+            border-color: var(--red-light);
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            background: var(--bg-medium);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--red-dark), var(--purple-dark));
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9em;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--bg-light);
+            transition: all 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: var(--bg-light);
+        }
+
+        tbody tr.hidden {
+            display: none;
+        }
+
+        td {
+            padding: 15px;
+            vertical-align: top;
+        }
+
+        .command-cell {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            position: relative;
+        }
+
+        .command-text {
+            background: var(--bg-dark);
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 4px solid var(--red-medium);
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .var-highlight {
+            color: var(--red-lighter);
+            font-weight: bold;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, var(--red-medium), var(--purple-medium));
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85em;
+            margin-top: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(220, 20, 60, 0.4);
+        }
+
+        .copy-btn:active {
+            transform: translateY(0);
+        }
+
+        .command-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            margin: 3px;
+            background: var(--purple-light);
+            color: var(--bg-dark);
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: 600;
+        }
+
+        .command-tag.action-add {
+            background: var(--red-light);
+        }
+
+        .command-tag.action-get {
+            background: var(--purple-lighter);
+        }
+
+        .command-tag.action-set {
+            background: #ff9999;
+        }
+
+        .command-tag.action-remove {
+            background: #cc6666;
+        }
+
+        .command-tag.cred-password {
+            background: #b19cd9;
+        }
+
+        .command-tag.cred-hash {
+            background: #ff8fab;
+        }
+
+        .command-tag.category-privesc {
+            background: #ffb3b3;
+        }
+
+        .command-tag.category-recon {
+            background: #d4a5d4;
+        }
+
+        .command-tag.category-persistence {
+            background: #ff9999;
+        }
+
+        .stats {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+
+        .footer a {
+            color: var(--red-light);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: var(--red-lighter);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🩸 BloodyComs 🩸</h1>
+            <div class="subtitle">BloodyAD Command Reference - AD Privilege Escalation</div>
+        </header>
+
+        <div class="variables-section">
+            <div class="variables-header" onclick="toggleVariables()">
+                <h2>⚙️ Quick Variables</h2>
+                <span class="toggle-icon" id="toggle-icon">▼</span>
+            </div>
+            <div class="variables-content" id="variables-content">
+                <div class="var-input-group">
+                    <label>Domain</label>
+                    <input type="text" id="var-domain" placeholder="domain.local">
+                </div>
+                <div class="var-input-group">
+                    <label>DC Host</label>
+                    <input type="text" id="var-host" placeholder="dc.domain.local">
+                </div>
+                <div class="var-input-group">
+                    <label>DC IP</label>
+                    <input type="text" id="var-dc-ip" placeholder="10.10.10.10">
+                </div>
+                <div class="var-input-group">
+                    <label>Username</label>
+                    <input type="text" id="var-user" placeholder="user">
+                </div>
+                <div class="var-input-group">
+                    <label>Password</label>
+                    <input type="text" id="var-password" placeholder="password">
+                </div>
+                <div class="var-input-group">
+                    <label>NT Hash</label>
+                    <input type="text" id="var-hash" placeholder=":ntlmhash">
+                </div>
+                <div class="var-input-group">
+                    <label>Target User</label>
+                    <input type="text" id="var-target" placeholder="victim">
+                </div>
+                <div class="var-input-group">
+                    <label>Group Name</label>
+                    <input type="text" id="var-group" placeholder="Domain Admins">
+                </div>
+                <div class="var-input-group">
+                    <label>Computer Name</label>
+                    <input type="text" id="var-computer" placeholder="COMPUTER$">
+                </div>
+                <div class="var-input-group">
+                    <label>New Password</label>
+                    <input type="text" id="var-newpass" placeholder="NewPassword123!">
+                </div>
+            </div>
+            <div class="var-actions" id="var-actions" style="display: none;">
+                <button class="var-btn var-btn-save" onclick="saveVariables()">💾 Save Variables</button>
+                <button class="var-btn var-btn-clear" onclick="clearVariables()">🗑️ Clear All</button>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="search" placeholder="🔍 Search commands, techniques, or operations...">
+
+            <div class="filters">
+                <div class="filter-group">
+                    <h3>🎯 Action</h3>
+                    <div class="filter-tags" id="action-filters">
+                        <span class="tag" data-filter="action" data-value="add">Add</span>
+                        <span class="tag" data-filter="action" data-value="get">Get</span>
+                        <span class="tag" data-filter="action" data-value="set">Set</span>
+                        <span class="tag" data-filter="action" data-value="remove">Remove</span>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3>💎 What You Have</h3>
+                    <div class="filter-tags" id="cred-filters">
+                        <span class="tag" data-filter="cred" data-value="password">Password</span>
+                        <span class="tag" data-filter="cred" data-value="hash">Hash</span>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3>📂 Category</h3>
+                    <div class="filter-tags" id="category-filters">
+                        <span class="tag" data-filter="category" data-value="privesc">Privilege Escalation</span>
+                        <span class="tag" data-filter="category" data-value="recon">Reconnaissance</span>
+                        <span class="tag" data-filter="category" data-value="persistence">Persistence</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <table id="commands-table">
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Command</th>
+                    <th style="width: 50%;">Example</th>
+                    <th style="width: 30%;">Tags</th>
+                </tr>
+            </thead>
+            <tbody id="commands-tbody">
+                <!-- Commands will be populated by JavaScript -->
+            </tbody>
+        </table>
+
+        <div class="stats" id="stats">
+            <span id="visible-count">0</span> / <span id="total-count">0</span> commands shown
+        </div>
+
+        <div class="footer">
+            Made with 🩸 for the AD pwning community |
+            <a href="https://github.com/CravateRouge/bloodyAD" target="_blank">BloodyAD by CravateRouge</a> |
+            Inspired by <a href="https://wadcoms.github.io/" target="_blank">WADComs</a>
+        </div>
+    </div>
+
+    <script>
+        const VAR_MAPPINGS = {
+            'DOMAIN': 'var-domain',
+            'HOST': 'var-host',
+            'DC_IP': 'var-dc-ip',
+            'USER': 'var-user',
+            'PASSWORD': 'var-password',
+            'HASH': 'var-hash',
+            'TARGET': 'var-target',
+            'GROUP': 'var-group',
+            'COMPUTER': 'var-computer',
+            'NEWPASS': 'var-newpass'
+        };
+
+        const commands = [
+            // ADD COMMANDS - Privilege Escalation
+            {
+                name: "Add DCSync Rights",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD add dcsync TARGET",
+                description: "Grant DCSync rights to target user for credential dumping",
+                tags: ["action:add", "cred:password", "category:privesc"],
+                action: ["add"],
+                cred: ["password"],
+                category: ["privesc"]
+            },
+            {
+                name: "Add DCSync Rights (Hash)",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p HASH add dcsync TARGET",
+                description: "Grant DCSync rights using NTLM hash authentication",
+                tags: ["action:add", "cred:hash", "category:privesc"],
+                action: ["add"],
+                cred: ["hash"],
+                category: ["privesc"]
+            },
+            {
+                name: "Add User to Group",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD add groupMember 'GROUP' TARGET",
+                description: "Add user to privileged group (e.g., Domain Admins)",
+                tags: ["action:add", "cred:password", "category:privesc"],
+                action: ["add"],
+                cred: ["password"],
+                category: ["privesc"]
+            },
+            {
+                name: "Add User to Group (Hash)",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p HASH add groupMember 'GROUP' TARGET",
+                description: "Add user to group using hash authentication",
+                tags: ["action:add", "cred:hash", "category:privesc"],
+                action: ["add"],
+                cred: ["hash"],
+                category: ["privesc"]
+            },
+            {
+                name: "Add GenericAll Rights",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD add genericAll TARGET COMPUTER",
+                description: "Grant full control rights on target object",
+                tags: ["action:add", "cred:password", "category:privesc"],
+                action: ["add"],
+                cred: ["password"],
+                category: ["privesc"]
+            },
+            {
+                name: "Add RBCD Delegation",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD add rbcd TARGET COMPUTER",
+                description: "Configure Resource-Based Constrained Delegation for impersonation",
+                tags: ["action:add", "cred:password", "category:privesc"],
+                action: ["add"],
+                cred: ["password"],
+                category: ["privesc"]
+            },
+            {
+                name: "Add Shadow Credentials",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD add shadowCredentials TARGET",
+                description: "Add Key Credentials to target for authentication without password",
+                tags: ["action:add", "cred:password", "category:privesc"],
+                action: ["add"],
+                cred: ["password"],
+                category: ["privesc"]
+            },
+            {
+                name: "Add New User",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD add user TARGET NEWPASS",
+                description: "Create new domain user account",
+                tags: ["action:add", "cred:password", "category:persistence"],
+                action: ["add"],
+                cred: ["password"],
+                category: ["persistence"]
+            },
+            {
+                name: "Add New Computer",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD add computer COMPUTER NEWPASS",
+                description: "Add new computer account to domain",
+                tags: ["action:add", "cred:password", "category:persistence"],
+                action: ["add"],
+                cred: ["password"],
+                category: ["persistence"]
+            },
+            {
+                name: "Add DNS Record",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD add dnsRecord TARGET 10.10.10.10",
+                description: "Create DNS A record for spoofing/redirection",
+                tags: ["action:add", "cred:password", "category:persistence"],
+                action: ["add"],
+                cred: ["password"],
+                category: ["persistence"]
+            },
+
+            // SET COMMANDS
+            {
+                name: "Set User Password",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD set password TARGET NEWPASS",
+                description: "Change target user's password (requires appropriate permissions)",
+                tags: ["action:set", "cred:password", "category:privesc"],
+                action: ["set"],
+                cred: ["password"],
+                category: ["privesc"]
+            },
+            {
+                name: "Set User Password (Hash)",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p HASH set password TARGET NEWPASS",
+                description: "Change password using hash authentication",
+                tags: ["action:set", "cred:hash", "category:privesc"],
+                action: ["set"],
+                cred: ["hash"],
+                category: ["privesc"]
+            },
+            {
+                name: "Set Object Owner",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD set owner TARGET USER",
+                description: "Change object ownership to gain WriteDACL rights",
+                tags: ["action:set", "cred:password", "category:privesc"],
+                action: ["set"],
+                cred: ["password"],
+                category: ["privesc"]
+            },
+            {
+                name: "Set Object Attribute",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD set object TARGET description 'backdoor'",
+                description: "Add/replace/delete object LDAP attributes",
+                tags: ["action:set", "cred:password", "category:persistence"],
+                action: ["set"],
+                cred: ["password"],
+                category: ["persistence"]
+            },
+
+            // GET COMMANDS - Reconnaissance
+            {
+                name: "Get Object Attributes",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD get object TARGET",
+                description: "Retrieve all LDAP attributes for target object",
+                tags: ["action:get", "cred:password", "category:recon"],
+                action: ["get"],
+                cred: ["password"],
+                category: ["recon"]
+            },
+            {
+                name: "Get Object Attributes (Hash)",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p HASH get object TARGET",
+                description: "Retrieve object attributes using hash authentication",
+                tags: ["action:get", "cred:hash", "category:recon"],
+                action: ["get"],
+                cred: ["hash"],
+                category: ["recon"]
+            },
+            {
+                name: "Get User Group Membership",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD get membership TARGET",
+                description: "List all groups a user belongs to",
+                tags: ["action:get", "cred:password", "category:recon"],
+                action: ["get"],
+                cred: ["password"],
+                category: ["recon"]
+            },
+            {
+                name: "Get Writable Objects",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD get writable",
+                description: "Find all objects current user can modify",
+                tags: ["action:get", "cred:password", "category:recon"],
+                action: ["get"],
+                cred: ["password"],
+                category: ["recon"]
+            },
+            {
+                name: "Get Writable Objects Detailed",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD get writable --detail",
+                description: "Find writable objects with detailed permission information",
+                tags: ["action:get", "cred:password", "category:recon"],
+                action: ["get"],
+                cred: ["password"],
+                category: ["recon"]
+            },
+            {
+                name: "Get Children Objects",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD get children TARGET",
+                description: "List all child objects under target container",
+                tags: ["action:get", "cred:password", "category:recon"],
+                action: ["get"],
+                cred: ["password"],
+                category: ["recon"]
+            },
+            {
+                name: "Get DNS Records",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD get dnsDump",
+                description: "Enumerate all DNS records in Active Directory",
+                tags: ["action:get", "cred:password", "category:recon"],
+                action: ["get"],
+                cred: ["password"],
+                category: ["recon"]
+            },
+            {
+                name: "Get Domain Trusts",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD get trusts",
+                description: "Display domain trust relationships in ASCII tree format",
+                tags: ["action:get", "cred:password", "category:recon"],
+                action: ["get"],
+                cred: ["password"],
+                category: ["recon"]
+            },
+            {
+                name: "Get LDAP Search",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD get search --filter '(objectClass=user)'",
+                description: "Perform custom LDAP query with filters",
+                tags: ["action:get", "cred:password", "category:recon"],
+                action: ["get"],
+                cred: ["password"],
+                category: ["recon"]
+            },
+            {
+                name: "Get Domain Object",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD get object ''",
+                description: "Retrieve domain root object attributes",
+                tags: ["action:get", "cred:password", "category:recon"],
+                action: ["get"],
+                cred: ["password"],
+                category: ["recon"]
+            },
+
+            // REMOVE COMMANDS
+            {
+                name: "Remove DCSync Rights",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD remove dcsync TARGET",
+                description: "Revoke DCSync privileges from user",
+                tags: ["action:remove", "cred:password", "category:privesc"],
+                action: ["remove"],
+                cred: ["password"],
+                category: ["privesc"]
+            },
+            {
+                name: "Remove User from Group",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD remove groupMember 'GROUP' TARGET",
+                description: "Remove user from group membership",
+                tags: ["action:remove", "cred:password", "category:privesc"],
+                action: ["remove"],
+                cred: ["password"],
+                category: ["privesc"]
+            },
+            {
+                name: "Remove GenericAll Rights",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD remove genericAll TARGET COMPUTER",
+                description: "Revoke full control rights on target",
+                tags: ["action:remove", "cred:password", "category:privesc"],
+                action: ["remove"],
+                cred: ["password"],
+                category: ["privesc"]
+            },
+            {
+                name: "Remove RBCD Delegation",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD remove rbcd TARGET COMPUTER",
+                description: "Remove Resource-Based Constrained Delegation",
+                tags: ["action:remove", "cred:password", "category:privesc"],
+                action: ["remove"],
+                cred: ["password"],
+                category: ["privesc"]
+            },
+            {
+                name: "Remove Shadow Credentials",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD remove shadowCredentials TARGET",
+                description: "Remove Key Credentials from target account",
+                tags: ["action:remove", "cred:password", "category:privesc"],
+                action: ["remove"],
+                cred: ["password"],
+                category: ["privesc"]
+            },
+            {
+                name: "Remove Object",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD remove object TARGET",
+                description: "Delete AD object (user, computer, group, OU, etc.)",
+                tags: ["action:remove", "cred:password", "category:persistence"],
+                action: ["remove"],
+                cred: ["password"],
+                category: ["persistence"]
+            },
+            {
+                name: "Remove DNS Record",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD remove dnsRecord TARGET",
+                description: "Delete DNS record from Active Directory",
+                tags: ["action:remove", "cred:password", "category:persistence"],
+                action: ["remove"],
+                cred: ["password"],
+                category: ["persistence"]
+            },
+
+            // ADVANCED OPERATIONS
+            {
+                name: "Add UAC Flags",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD add uac TARGET DONT_REQ_PREAUTH",
+                description: "Add User Account Control flags (e.g., for ASREPRoast)",
+                tags: ["action:add", "cred:password", "category:privesc"],
+                action: ["add"],
+                cred: ["password"],
+                category: ["privesc"]
+            },
+            {
+                name: "Remove UAC Flags",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD remove uac TARGET DONT_REQ_PREAUTH",
+                description: "Remove User Account Control flags",
+                tags: ["action:remove", "cred:password", "category:privesc"],
+                action: ["remove"],
+                cred: ["password"],
+                category: ["privesc"]
+            },
+            {
+                name: "LDAPS Connection",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD -s get object TARGET",
+                description: "Use LDAPS (TLS) for encrypted communication",
+                tags: ["action:get", "cred:password", "category:recon"],
+                action: ["get"],
+                cred: ["password"],
+                category: ["recon"]
+            },
+            {
+                name: "Global Catalog Query",
+                command: "bloodyAD --host HOST -d DOMAIN -u USER -p PASSWORD --gc get object TARGET",
+                description: "Query Global Catalog for forest-wide searches",
+                tags: ["action:get", "cred:password", "category:recon"],
+                action: ["get"],
+                cred: ["password"],
+                category: ["recon"]
+            },
+        ];
+
+        let activeFilters = {
+            action: [],
+            cred: [],
+            category: []
+        };
+
+        let variables = {};
+
+        function toggleVariables() {
+            const content = document.getElementById('variables-content');
+            const actions = document.getElementById('var-actions');
+            const icon = document.getElementById('toggle-icon');
+
+            content.classList.toggle('collapsed');
+            icon.classList.toggle('collapsed');
+
+            if (content.classList.contains('collapsed')) {
+                actions.style.display = 'none';
+            } else {
+                actions.style.display = 'flex';
+            }
+        }
+
+        function saveVariables() {
+            variables = {};
+            for (let varName in VAR_MAPPINGS) {
+                const inputId = VAR_MAPPINGS[varName];
+                const value = document.getElementById(inputId).value.trim();
+                if (value) {
+                    variables[varName] = value;
+                }
+            }
+            localStorage.setItem('bloodycoms_vars', JSON.stringify(variables));
+            renderCommands();
+        }
+
+        function clearVariables() {
+            variables = {};
+            for (let varName in VAR_MAPPINGS) {
+                const inputId = VAR_MAPPINGS[varName];
+                document.getElementById(inputId).value = '';
+            }
+            localStorage.removeItem('bloodycoms_vars');
+            renderCommands();
+        }
+
+        function loadVariables() {
+            const saved = localStorage.getItem('bloodycoms_vars');
+            if (saved) {
+                variables = JSON.parse(saved);
+                for (let varName in variables) {
+                    const inputId = VAR_MAPPINGS[varName];
+                    if (inputId) {
+                        document.getElementById(inputId).value = variables[varName];
+                    }
+                }
+            }
+        }
+
+        function replaceVariables(command) {
+            let replaced = command;
+            for (let varName in variables) {
+                const regex = new RegExp(varName, 'g');
+                replaced = replaced.replace(regex, variables[varName]);
+            }
+            return replaced;
+        }
+
+        function highlightVariables(command) {
+            let highlighted = command;
+            for (let varName in VAR_MAPPINGS) {
+                const regex = new RegExp(varName, 'g');
+                highlighted = highlighted.replace(regex, `<span class="var-highlight">${varName}</span>`);
+            }
+            return highlighted;
+        }
+
+        function renderCommands() {
+            const tbody = document.getElementById('commands-tbody');
+            const searchTerm = document.getElementById('search').value.toLowerCase();
+
+            tbody.innerHTML = '';
+            let visibleCount = 0;
+
+            commands.forEach((cmd, index) => {
+                let matchesFilters = true;
+
+                for (let filterType in activeFilters) {
+                    if (activeFilters[filterType].length > 0) {
+                        const hasMatch = activeFilters[filterType].some(filterValue =>
+                            cmd[filterType] && cmd[filterType].includes(filterValue)
+                        );
+                        if (!hasMatch) {
+                            matchesFilters = false;
+                            break;
+                        }
+                    }
+                }
+
+                const matchesSearch = searchTerm === '' ||
+                    cmd.name.toLowerCase().includes(searchTerm) ||
+                    cmd.command.toLowerCase().includes(searchTerm) ||
+                    cmd.description.toLowerCase().includes(searchTerm);
+
+                const isVisible = matchesFilters && matchesSearch;
+
+                const row = document.createElement('tr');
+                if (!isVisible) {
+                    row.classList.add('hidden');
+                } else {
+                    visibleCount++;
+                }
+
+                const tagsHtml = cmd.tags.map(tag => {
+                    const [tagClass, tagValue] = tag.split(':');
+                    return `<span class="command-tag ${tagClass}-${tagValue}">${tag}</span>`;
+                }).join('');
+
+                const displayCommand = Object.keys(variables).length > 0
+                    ? replaceVariables(cmd.command)
+                    : highlightVariables(cmd.command);
+
+                row.innerHTML = `
+                    <td><strong>${cmd.name}</strong><br><small style="color: var(--text-muted);">${cmd.description}</small></td>
+                    <td class="command-cell">
+                        <div class="command-text">${displayCommand}</div>
+                        <button class="copy-btn" onclick="copyCommand(${index})">📋 Copy</button>
+                    </td>
+                    <td>${tagsHtml}</td>
+                `;
+
+                tbody.appendChild(row);
+            });
+
+            document.getElementById('visible-count').textContent = visibleCount;
+            document.getElementById('total-count').textContent = commands.length;
+        }
+
+        function copyCommand(index) {
+            const command = replaceVariables(commands[index].command);
+            navigator.clipboard.writeText(command).then(() => {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = '✅ Copied!';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                }, 2000);
+            });
+        }
+
+        document.querySelectorAll('.tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                const filterType = this.dataset.filter;
+                const filterValue = this.dataset.value;
+
+                this.classList.toggle('active');
+
+                if (this.classList.contains('active')) {
+                    if (!activeFilters[filterType].includes(filterValue)) {
+                        activeFilters[filterType].push(filterValue);
+                    }
+                } else {
+                    activeFilters[filterType] = activeFilters[filterType].filter(v => v !== filterValue);
+                }
+
+                renderCommands();
+            });
+        });
+
+        document.getElementById('search').addEventListener('input', renderCommands);
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.getElementById('search').value = '';
+                document.querySelectorAll('.tag.active').forEach(tag => tag.classList.remove('active'));
+                activeFilters = { action: [], cred: [], category: [] };
+                renderCommands();
+            } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && document.activeElement.tagName !== 'INPUT') {
+                document.getElementById('search').focus();
+            }
+        });
+
+        // Auto-save variables on input
+        Object.values(VAR_MAPPINGS).forEach(inputId => {
+            const input = document.getElementById(inputId);
+            if (input) {
+                input.addEventListener('change', saveVariables);
+            }
+        });
+
+        // Initialize
+        loadVariables();
+        renderCommands();
+    </script>
+</body>
+</html>
